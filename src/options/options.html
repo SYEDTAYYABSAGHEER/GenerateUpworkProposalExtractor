@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proposal Generator Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <img class="logo" src="../assets/logo.svg" alt="" />
+        <h1>Settings</h1>
+      </div>
+      <p class="hint">
+        Your API key is stored in <code>chrome.storage</code> on your device.
+      </p>
+
+      <section class="card">
+        <h2>Model</h2>
+        <label class="field">
+          <div class="label">OpenAI API Key</div>
+          <input
+            id="openaiApiKey"
+            class="input"
+            type="password"
+            placeholder="sk-..."
+            autocomplete="off"
+          />
+          <div class="subtle">
+            Tip: use a restricted key if possible.
+          </div>
+        </label>
+
+        <div class="row">
+          <label class="field" style="flex: 1">
+            <div class="label">Model</div>
+            <input
+              id="model"
+              class="input"
+              type="text"
+              placeholder="gpt-4.1-mini"
+            />
+          </label>
+          <label class="field" style="width: 130px">
+            <div class="label">Temperature</div>
+            <input
+              id="temperature"
+              class="input"
+              type="number"
+              min="0"
+              max="2"
+              step="0.1"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Proposal style</h2>
+        <div class="row">
+          <label class="field" style="flex: 1">
+            <div class="label">Language</div>
+            <input
+              id="language"
+              class="input"
+              type="text"
+              placeholder="English"
+            />
+          </label>
+          <label class="field" style="width: 180px">
+            <div class="label">Max words</div>
+            <input id="maxWords" class="input" type="number" min="80" step="10" />
+          </label>
+        </div>
+
+        <label class="field">
+          <div class="label">Your profile / skills (used by GPT)</div>
+          <textarea
+            id="profile"
+            class="textarea"
+            placeholder="Example: I am a full‑stack developer specializing in React, Node.js, and Chrome extensions..."
+          ></textarea>
+        </label>
+
+        <label class="field">
+          <div class="label">Extra instructions</div>
+          <textarea
+            id="extraInstructions"
+            class="textarea"
+            placeholder="Example: Keep it concise, ask 2 smart questions, include a short plan and timeline."
+          ></textarea>
+        </label>
+      </section>
+
+      <div class="row">
+        <button id="save" class="btn primary" type="button">Save</button>
+        <button id="reset" class="btn" type="button">Reset defaults</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>
+

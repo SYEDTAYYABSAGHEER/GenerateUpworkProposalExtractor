@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Upwork Proposal Generator",
+  "version": "0.1.0",
+  "description": "Generate Upwork proposals from job title & description using GPT.",
+  "action": {
+    "default_title": "Proposal Generator",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_page": "src/options/options.html",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.upwork.com/*", "https://api.openai.com/*"],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.upwork.com/*"],
+      "js": ["src/content/upwork_extract.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+

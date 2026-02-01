@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proposal Generator</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img class="logo" src="../assets/logo.svg" alt="" />
+        <div class="title">Upwork Proposal Generator</div>
+      </div>
+      <button id="openOptions" class="link" type="button">Settings</button>
+    </header>
+
+    <main class="main">
+      <div class="row">
+        <button id="extract" class="btn" type="button">Extract job</button>
+        <button id="generate" class="btn primary" type="button">
+          Generate proposal
+        </button>
+      </div>
+
+      <section class="section">
+        <div class="label">Job</div>
+        <div id="jobMeta" class="meta">No job extracted yet.</div>
+      </section>
+
+      <section class="section">
+        <div class="label">Proposal</div>
+        <textarea
+          id="proposal"
+          class="textarea"
+          placeholder="Generated proposal will appear here..."
+        ></textarea>
+        <div class="row">
+          <button id="copy" class="btn" type="button">Copy</button>
+          <button id="downloadDocx" class="btn" type="button">Download .docx</button>
+          <button id="clear" class="btn" type="button">Clear</button>
+        </div>
+      </section>
+
+      <div id="status" class="status"></div>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
+
